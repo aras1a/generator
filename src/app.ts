@@ -1,8 +1,11 @@
 import express, { type Request, type Response, type NextFunction } from "express";
 import helmet from "helmet";
+import path from "node:path";
 import { z } from "zod";
 import type { AppConfig } from "./config.js";
 import { TokenLinkError, TokenLinkStore } from "./tokenLinkStore.js";
+
+const publicDir = path.resolve(process.cwd(), "public");
 
 const createLinkSchema = z.object({
   accessToken: z.string().min(1),
@@ -21,6 +24,7 @@ export function createApp(config: AppConfig, store = new TokenLinkStore(config.e
 
   app.use(helmet());
   app.use(express.json({ limit: "32kb" }));
+  app.use(express.static(publicDir));
 
   app.get("/health", (_req, res) => {
     res.json({ status: "ok" });
