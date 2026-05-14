@@ -14,6 +14,18 @@ function createConfig(): AppConfig {
 }
 
 describe("token link API", () => {
+  it("serves the local generator web UI", async () => {
+    const app = createApp(createConfig());
+
+    await request(app)
+      .get("/")
+      .expect(200)
+      .expect("content-type", /html/)
+      .expect(({ text }) => {
+        expect(text).toContain("Generator Link Token");
+      });
+  });
+
   it("creates an opaque link without exposing the access token", async () => {
     const app = createApp(createConfig());
 

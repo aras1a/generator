@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Generator Link Token</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Local token link generator</p>
+        <h1>Ubah token menjadi link sementara</h1>
+        <p>
+          Token tidak dimasukkan ke URL. Server mengenkripsi token, lalu membuat link
+          opaque yang bisa expired, one-time-use, dan dicabut.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Buat link</h2>
+        <form id="create-form">
+          <label>
+            Admin API key
+            <input
+              id="admin-api-key"
+              name="adminApiKey"
+              type="password"
+              autocomplete="off"
+              required
+              placeholder="ADMIN_API_KEY"
+            />
+          </label>
+
+          <label>
+            Access token
+            <textarea
+              id="access-token"
+              name="accessToken"
+              rows="5"
+              required
+              placeholder="Tempel token milik aplikasi Anda di sini"
+            ></textarea>
+          </label>
+
+          <div class="grid">
+            <label>
+              Expire dalam detik
+              <input
+                id="ttl-seconds"
+                name="ttlSeconds"
+                type="number"
+                min="60"
+                max="86400"
+                value="900"
+                required
+              />
+            </label>
+
+            <label>
+              Passphrase opsional
+              <input
+                id="passphrase"
+                name="passphrase"
+                type="password"
+                autocomplete="off"
+                minlength="8"
+                placeholder="Minimal 8 karakter"
+              />
+            </label>
+          </div>
+
+          <label class="checkbox">
+            <input id="one-time" name="oneTime" type="checkbox" checked />
+            One-time-use
+          </label>
+
+          <button type="submit">Generate link</button>
+        </form>
+
+        <div id="create-result" class="result hidden" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Redeem link</h2>
+        <form id="redeem-form">
+          <label>
+            Link ID atau URL
+            <input id="redeem-id" name="redeemId" required />
+          </label>
+
+          <label>
+            Passphrase jika ada
+            <input
+              id="redeem-passphrase"
+              name="redeemPassphrase"
+              type="password"
+              autocomplete="off"
+            />
+          </label>
+
+          <button type="submit">Redeem token</button>
+        </form>
+
+        <div id="redeem-result" class="result hidden" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Revoke link</h2>
+        <form id="revoke-form">
+          <label>
+            Admin API key
+            <input
+              id="revoke-admin-api-key"
+              name="revokeAdminApiKey"
+              type="password"
+              autocomplete="off"
+              required
+              placeholder="ADMIN_API_KEY"
+            />
+          </label>
+
+          <label>
+            Link ID atau URL
+            <input id="revoke-id" name="revokeId" required />
+          </label>
+
+          <button type="submit" class="danger">Revoke link</button>
+        </form>
+
+        <div id="revoke-result" class="result hidden" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

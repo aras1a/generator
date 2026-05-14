@@ -40,11 +40,23 @@ Set that value as `TOKEN_ENCRYPTION_KEY` in `.env`, and replace `ADMIN_API_KEY` 
 npm run dev
 ```
 
+Open the local web UI:
+
+```text
+http://localhost:3000
+```
+
 Health check:
 
 ```bash
 curl http://localhost:3000/health
 ```
+
+## Local web UI
+
+The web UI lets you create, redeem, and revoke token links from your own browser. It calls the same API endpoints documented below.
+
+Do not paste real third-party credentials into chat tools. Paste tokens only into your own locally running UI or trusted deployment.
 
 ## API
 
