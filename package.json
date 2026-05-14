@@ -1,0 +1,44 @@
+{
+  "name": "generator",
+  "version": "0.1.0",
+  "description": "Safe access-token link generator API",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "express",
+    "token",
+    "link-generator"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "uuid": "^14.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.19.19",
+    "@types/supertest": "^7.2.0",
+    "eslint": "^9.20.1",
+    "supertest": "^7.2.2",
+    "tsx": "^4.21.1",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.1",
+    "vitest": "^4.1.6"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
